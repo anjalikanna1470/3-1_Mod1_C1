@@ -11,6 +11,7 @@ class MainActivity : AppCompatActivity() {
     private lateinit var editText: EditText
     private lateinit var button: Button
     private lateinit var output: TextView
+    private lateinit var agentStatus: TextView
 
     private lateinit var agent: AgentEngine
 
@@ -21,7 +22,7 @@ class MainActivity : AppCompatActivity() {
         editText = findViewById(R.id.editMessage)
         button = findViewById(R.id.btnSend)
         output = findViewById(R.id.txtOutput)
-
+        agentStatus = findViewById(R.id.txtAgentStatus)
         agent = AgentEngine(this)
 
         button.setOnClickListener {
@@ -30,16 +31,38 @@ class MainActivity : AppCompatActivity() {
 
             if(input.isNotEmpty()){
 
+                agentStatus.text = "🧠 Understanding your request..."
+
                 val response = agent.process(input)
 
                 output.text =
-                    "Intent : ${response.intent}\n\nResponse : ${response.message}"
+                    """
+                    Intent : ${response.intent}
+
+                    Response : ${response.message}
+                    """.trimIndent()
+
+                agentStatus.text =
+                    """
+                    🤖 AI Agent
+
+                    ✔ Intent Detected :
+                    ${response.intent}
+
+                    ✔ Decision :
+                    Selecting appropriate action...
+
+                    ✔ Status :
+                    Completed
+                    """.trimIndent()
 
                 editText.text.clear()
 
             }else{
 
-                output.text = "Please enter a message."
+            output.text = "Please enter a message."
+
+            agentStatus.text = "🤖 Waiting for your command."
 
             }
 
